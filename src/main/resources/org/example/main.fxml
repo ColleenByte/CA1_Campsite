@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.MainController">
+
+   <!-- ===== Menu bar ===== -->
+   <top>
+      <MenuBar>
+         <menus>
+            <Menu text="File">
+               <items>
+                  <MenuItem onAction="#handleSave" text="Save" />
+                  <MenuItem onAction="#handleLoad" text="Load" />
+                  <SeparatorMenuItem />
+                  <MenuItem onAction="#handleSampleData" text="Add Sample Data" />
+                  <MenuItem onAction="#handleReset" text="Reset System" />
+                  <SeparatorMenuItem />
+                  <MenuItem onAction="#handleExit" text="Exit" />
+               </items>
+            </Menu>
+         </menus>
+      </MenuBar>
+   </top>
+
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+
+            <!-- ===== Tab 1: campsites, camping areas and plots ===== -->
+            <Tab text="Campsites">
+               <content>
+                  <HBox spacing="25.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+
+                        <!-- add campsite -->
+                        <VBox spacing="8.0">
+                           <children>
+                              <Label text="Add Campsite">
+                                 <font><Font name="System Bold" size="15.0" /></font>
+                              </Label>
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <children>
+                                    <Label text="Name:" GridPane.rowIndex="0" />
+                                    <TextField fx:id="csNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Address:" GridPane.rowIndex="1" />
+                                    <TextField fx:id="csAddressField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Stars:" GridPane.rowIndex="2" />
+                                    <ComboBox fx:id="csStarsCombo" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Contact:" GridPane.rowIndex="3" />
+                                    <TextField fx:id="csContactField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Facilities:" GridPane.rowIndex="4" />
+                                    <TextField fx:id="csFacilitiesField" promptText="Pool, Gym, WiFi" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                 </children>
+                              </GridPane>
+                              <Button onAction="#handleAddCampsite" text="Add Campsite" />
+                           </children>
+                        </VBox>
+
+                        <!-- add camping area -->
+                        <VBox spacing="8.0">
+                           <children>
+                              <Label text="Add Camping Area">
+                                 <font><Font name="System Bold" size="15.0" /></font>
+                              </Label>
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <children>
+                                    <Label text="Campsite:" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="areaCampsiteCombo" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Area ID:" GridPane.rowIndex="1" />
+                                    <TextField fx:id="areaIdField" promptText="Lake View Area 1" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Description:" GridPane.rowIndex="2" />
+                                    <TextField fx:id="areaDescField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                 </children>
+                              </GridPane>
+                              <Button onAction="#handleAddArea" text="Add Camping Area" />
+                           </children>
+                        </VBox>
+
+                        <!-- add plot/pitch -->
+                        <VBox spacing="8.0">
+                           <children>
+                              <Label text="Add Plot / Pitch">
+                                 <font><Font name="System Bold" size="15.0" /></font>
+                              </Label>
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <children>
+                                    <Label text="Campsite:" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="plotCampsiteCombo" onAction="#handlePlotCampsiteChanged" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Camping area:" GridPane.rowIndex="1" />
+                                    <ComboBox fx:id="plotAreaCombo" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Plot ID:" GridPane.rowIndex="2" />
+                                    <TextField fx:id="plotIdField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Type:" GridPane.rowIndex="3" />
+                                    <ComboBox fx:id="plotTypeCombo" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Powered:" GridPane.rowIndex="4" />
+                                    <CheckBox fx:id="plotPoweredCheck" text="(always yes for static)" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Bedrooms:" GridPane.rowIndex="5" />
+                                    <TextField fx:id="plotBedroomsField" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="Beds:" GridPane.rowIndex="6" />
+                                    <TextField fx:id="plotBedsField" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <Label text="Size (m2):" GridPane.rowIndex="7" />
+                                    <TextField fx:id="plotSizeField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                    <Label text="Facilities:" GridPane.rowIndex="8" />
+                                    <TextField fx:id="plotFacilitiesField" promptText="Air Conditioning" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                    <Label text="Cost/night (€):" GridPane.rowIndex="9" />
+                                    <TextField fx:id="plotCostField" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                                    <Label text="Photo URL:" GridPane.rowIndex="10" />
+                                    <TextField fx:id="plotPhotoField" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                                 </children>
+                              </GridPane>
+                              <Button onAction="#handleAddPlot" text="Add Plot / Pitch" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </content>
+            </Tab>
+
+            <!-- ===== Tab 2: guests ===== -->
+            <Tab text="Guests">
+               <content>
+                  <HBox spacing="25.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <VBox spacing="8.0">
+                           <children>
+                              <Label text="Add Guest">
+                                 <font><Font name="System Bold" size="15.0" /></font>
+                              </Label>
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <children>
+                                    <Label text="Name:" GridPane.rowIndex="0" />
+                                    <TextField fx:id="guestNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Date of birth:" GridPane.rowIndex="1" />
+                                    <DatePicker fx:id="guestDobPicker" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Address:" GridPane.rowIndex="2" />
+                                    <TextField fx:id="guestAddressField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Phone:" GridPane.rowIndex="3" />
+                                    <TextField fx:id="guestPhoneField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Email:" GridPane.rowIndex="4" />
+                                    <TextField fx:id="guestEmailField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Notes:" GridPane.rowIndex="5" />
+                                    <TextField fx:id="guestNotesField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                 </children>
+                              </GridPane>
+                              <Button onAction="#handleAddGuest" text="Add Guest" />
+                              <Label text="All guests (click one to view their record):" />
+                              <ListView fx:id="guestListView" onMouseClicked="#handleGuestListClicked" prefHeight="250.0" prefWidth="250.0" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="View Guest Record">
+                                 <font><Font name="System Bold" size="15.0" /></font>
+                              </Label>
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Label text="Guest ID:" />
+                                    <TextField fx:id="recordGuestIdField" prefWidth="80.0" />
+                                    <Button onAction="#handleViewGuestRecord" text="View Record" />
+                                 </children>
+                              </HBox>
+                              <TextArea fx:id="guestRecordArea" editable="false" VBox.vgrow="ALWAYS">
+                                 <font><Font name="Monospaced" size="12.0" /></font>
+                              </TextArea>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </content>
+            </Tab>
+
+            <!-- ===== Tab 3: make and cancel bookings ===== -->
+            <Tab text="Bookings">
+               <content>
+                  <HBox spacing="25.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <VBox spacing="8.0">
+                           <children>
+                              <Label text="Make a Booking">
+                                 <font><Font name="System Bold" size="15.0" /></font>
+                              </Label>
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <children>
+                                    <Label text="Guest ID:" GridPane.rowIndex="0" />
+                                    <TextField fx:id="bookGuestIdField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Campsite:" GridPane.rowIndex="1" />
+                                    <ComboBox fx:id="bookCampsiteCombo" onAction="#handleBookCampsiteChanged" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Camping area:" GridPane.rowIndex="2" />
+                                    <ComboBox fx:id="bookAreaCombo" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Start date:" GridPane.rowIndex="3" />
+                                    <DatePicker fx:id="bookStartPicker" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="End date:" GridPane.rowIndex="4" />
+                                    <DatePicker fx:id="bookEndPicker" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Type:" GridPane.rowIndex="5" />
+                                    <ComboBox fx:id="bookTypeCombo" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="No. of guests:" GridPane.rowIndex="6" />
+                                    <TextField fx:id="bookNumGuestsField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <Label text="Needs power:" GridPane.rowIndex="7" />
+                                    <CheckBox fx:id="bookPowerCheck" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                    <Label text="Min size (m2):" GridPane.rowIndex="8" />
+                                    <TextField fx:id="bookMinSizeField" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                    <Label text="Min bedrooms:" GridPane.rowIndex="9" />
+                                    <TextField fx:id="bookMinBedroomsField" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                                    <Label text="Budget (€ total):" GridPane.rowIndex="10" />
+                                    <TextField fx:id="bookBudgetField" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                                 </children>
+                              </GridPane>
+                              <Button onAction="#handleMakeBooking" text="Make Booking" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Cancel a Booking">
+                                 <font><Font name="System Bold" size="15.0" /></font>
+                              </Label>
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Label text="Booking ID:" />
+                                    <TextField fx:id="cancelBookingIdField" prefWidth="80.0" />
+                                    <Button onAction="#handleCancelBooking" text="Cancel Booking" />
+                                 </children>
+                              </HBox>
+                              <Label text="Result:" />
+                              <TextArea fx:id="bookingResultArea" editable="false" VBox.vgrow="ALWAYS" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </content>
+            </Tab>
+
+            <!-- ===== Tab 4: pending bookings reports ===== -->
+            <Tab text="Pending Bookings">
+               <content>
+                  <VBox spacing="8.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <HBox spacing="8.0">
+                           <children>
+                              <Label text="Campsite:" />
+                              <ComboBox fx:id="reportCampsiteCombo" prefWidth="180.0" />
+                              <Button onAction="#handleViewCampsiteBookings" text="View for Campsite" />
+                              <Button onAction="#handleViewAllBookings" text="View Whole System" />
+                           </children>
+                        </HBox>
+                        <TextArea fx:id="reportArea" editable="false" VBox.vgrow="ALWAYS">
+                           <font><Font name="Monospaced" size="12.0" /></font>
+                        </TextArea>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- ===== Tab 5: drill down through everything ===== -->
+            <Tab onSelectionChanged="#handleDrillTabSelected" text="Drill Down">
+               <content>
+                  <SplitPane dividerPositions="0.4">
+                     <items>
+                        <TreeView fx:id="drillTree" />
+                        <VBox spacing="8.0">
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Button onAction="#handleRefreshTree" text="Refresh" />
+                                    <Button onAction="#handleCancelSelectedBooking" text="Cancel Selected Booking" />
+                                    <Button onAction="#handleRemoveSelectedPlot" text="Remove Selected Plot" />
+                                 </children>
+                              </HBox>
+                              <TextArea fx:id="detailsArea" editable="false" prefHeight="250.0" />
+                              <ImageView fx:id="plotImageView" fitHeight="220.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true" />
+                           </children>
+                        </VBox>
+                     </items>
+                  </SplitPane>
+               </content>
+            </Tab>
+
+            <!-- ===== Tab 6: smart find ===== -->
+            <Tab text="Smart Find">
+               <content>
+                  <HBox spacing="25.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <VBox spacing="8.0">
+                           <children>
+                              <Label text="Smart Find a Holiday">
+                                 <font><Font name="System Bold" size="15.0" /></font>
+                              </Label>
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <children>
+                                    <Label text="No. of guests:" GridPane.rowIndex="0" />
+                                    <TextField fx:id="sfGuestsField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Budget (€ total):" GridPane.rowIndex="1" />
+                                    <TextField fx:id="sfBudgetField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Min stars:" GridPane.rowIndex="2" />
+                                    <ComboBox fx:id="sfStarsCombo" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Start date:" GridPane.rowIndex="3" />
+                                    <DatePicker fx:id="sfStartPicker" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Nights:" GridPane.rowIndex="4" />
+                                    <TextField fx:id="sfNightsField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Facilities:" GridPane.rowIndex="5" />
+                                    <TextField fx:id="sfFacilitiesField" promptText="Pool, Air Conditioning" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="Type:" GridPane.rowIndex="6" />
+                                    <ComboBox fx:id="sfTypeCombo" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <Label text="Needs power:" GridPane.rowIndex="7" />
+                                    <CheckBox fx:id="sfPowerCheck" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                    <Label text="Flexible by (days):" GridPane.rowIndex="8" />
+                                    <TextField fx:id="sfFlexField" promptText="7" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                 </children>
+                              </GridPane>
+                              <Button onAction="#handleSmartFind" text="Find" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Result:" />
+                              <TextArea fx:id="sfResultArea" editable="false" prefHeight="200.0" />
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Label text="Book for guest ID:" />
+                                    <TextField fx:id="sfGuestIdField" prefWidth="80.0" />
+                                    <Button onAction="#handleBookSmartFind" text="Book It" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+
+   <!-- ===== Status bar ===== -->
+   <bottom>
+      <Label fx:id="statusLabel" text="Ready">
+         <padding>
+            <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+         </padding>
+      </Label>
+   </bottom>
+</BorderPane>
