@@ -8,6 +8,8 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.Node;
+import javafx.scene.layout.FlowPane;
 
 import java.io.File;
 
@@ -20,14 +22,15 @@ public class MainController {
     private SmartFindResult lastSmartFind; // used by "Book It"
 
     // ---------- Campsites tab ----------
-    @FXML private TextField csNameField, csAddressField, csContactField, csFacilitiesField;
+    @FXML private TextField csNameField, csAddressField, csContactField;
+    @FXML private FlowPane csFacilitiesPane, plotFacilitiesPane, sfFacilitiesPane; // facility tick boxes
     @FXML private ComboBox<String> csStarsCombo;
     @FXML private ComboBox<String> areaCampsiteCombo;
     @FXML private TextField areaIdField, areaDescField;
     @FXML private ComboBox<String> plotCampsiteCombo, plotAreaCombo, plotTypeCombo;
     @FXML private CheckBox plotPoweredCheck;
     @FXML private TextField plotIdField, plotBedroomsField, plotBedsField, plotSizeField,
-            plotFacilitiesField, plotCostField, plotPhotoField;
+            plotCostField, plotPhotoField;
 
     // ---------- Guests tab ----------
     @FXML private TextField guestNameField, guestAddressField, guestPhoneField, guestEmailField, guestNotesField;
@@ -54,7 +57,7 @@ public class MainController {
     @FXML private ImageView plotImageView;
 
     // ---------- Smart find tab ----------
-    @FXML private TextField sfGuestsField, sfBudgetField, sfNightsField, sfFacilitiesField, sfFlexField, sfGuestIdField;
+    @FXML private TextField sfGuestsField, sfBudgetField, sfNightsField, sfFlexField, sfGuestIdField;
     @FXML private ComboBox<String> sfStarsCombo, sfTypeCombo;
     @FXML private DatePicker sfStartPicker;
     @FXML private CheckBox sfPowerCheck;
@@ -104,17 +107,39 @@ public class MainController {
         }
         int stars = Integer.parseInt(csStarsCombo.getValue());
         Campsite campsite = new Campsite(name, csAddressField.getText().trim(), stars,
-                csContactField.getText().trim(), csFacilitiesField.getText().trim());
+                csContactField.getText().trim(), getTickedFacilities(csFacilitiesPane));
 
         if (manager.addCampsite(campsite)) {
             setStatus("Added campsite " + name);
             csNameField.clear();
             csAddressField.clear();
             csContactField.clear();
-            csFacilitiesField.clear();
+            clearFacilityTicks(csFacilitiesPane);
             refreshAll();
         } else {
             showError("A campsite called " + name + " already exists.");
+        }
+    }
+
+    /** Joins the ticked boxes in a pane into text, e.g. "Pool, Gym". */
+    private String getTickedFacilities(FlowPane pane) {
+        String result = "";
+        for (Node node : pane.getChildren()) {
+            CheckBox box = (CheckBox) node;
+            if (box.isSelected()) {
+                if (!result.isEmpty()) {
+                    result += ", ";
+                }
+                result += box.getText();
+            }
+        }
+        return result;
+    }
+
+    /** Unticks every box in a pane. */
+    private void clearFacilityTicks(FlowPane pane) {
+        for (Node node : pane.getChildren()) {
+            ((CheckBox) node).setSelected(false);
         }
     }
 
@@ -158,7 +183,7 @@ public class MainController {
                     readInt(plotBedroomsField, "Bedrooms", 0),
                     readInt(plotBedsField, "Beds", 0),
                     readDouble(plotSizeField, "Size", -1),
-                    plotFacilitiesField.getText().trim(),
+                    getTickedFacilities(plotFacilitiesPane),
                     readDouble(plotCostField, "Cost per night", -1),
                     plotPhotoField.getText().trim());
 
@@ -168,7 +193,7 @@ public class MainController {
                 plotBedroomsField.clear();
                 plotBedsField.clear();
                 plotSizeField.clear();
-                plotFacilitiesField.clear();
+                clearFacilityTicks(plotFacilitiesPane);
                 plotCostField.clear();
                 plotPhotoField.clear();
                 refreshAll();
@@ -425,7 +450,7 @@ public class MainController {
                     Integer.parseInt(sfStarsCombo.getValue()),
                     sfStartPicker.getValue(),
                     readInt(sfNightsField, "Nights", -1),
-                    sfFacilitiesField.getText(),
+                    getTickedFacilities(sfFacilitiesPane),
                     sfTypeCombo.getValue(),
                     sfPowerCheck.isSelected(),
                     readInt(sfFlexField, "Flexible days", 7));

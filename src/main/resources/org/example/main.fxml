@@ -19,6 +19,7 @@
 <?import javafx.scene.control.TreeView?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -75,7 +76,18 @@
                                     <Label text="Contact:" GridPane.rowIndex="3" />
                                     <TextField fx:id="csContactField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                     <Label text="Facilities:" GridPane.rowIndex="4" />
-                                    <TextField fx:id="csFacilitiesField" promptText="Pool, Gym, WiFi" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <FlowPane fx:id="csFacilitiesPane" hgap="10.0" vgap="6.0" prefWrapLength="220.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                       <children>
+                                          <CheckBox text="Pool" />
+                                          <CheckBox text="Gym" />
+                                          <CheckBox text="WiFi" />
+                                          <CheckBox text="Shop" />
+                                          <CheckBox text="Laundry" />
+                                          <CheckBox text="Spa" />
+                                          <CheckBox text="Restaurant" />
+                                          <CheckBox text="Playground" />
+                                       </children>
+                                    </FlowPane>
                                  </children>
                               </GridPane>
                               <Button onAction="#handleAddCampsite" text="Add Campsite" />
@@ -127,7 +139,18 @@
                                     <Label text="Size (m2):" GridPane.rowIndex="7" />
                                     <TextField fx:id="plotSizeField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
                                     <Label text="Facilities:" GridPane.rowIndex="8" />
-                                    <TextField fx:id="plotFacilitiesField" promptText="Air Conditioning" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                    <FlowPane fx:id="plotFacilitiesPane" hgap="10.0" vgap="6.0" prefWrapLength="220.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                                       <children>
+                                          <CheckBox text="Air Conditioning" />
+                                          <CheckBox text="Heating" />
+                                          <CheckBox text="TV" />
+                                          <CheckBox text="WiFi" />
+                                          <CheckBox text="Kitchen" />
+                                          <CheckBox text="Hot Tub" />
+                                          <CheckBox text="Water Tap" />
+                                          <CheckBox text="BBQ" />
+                                       </children>
+                                    </FlowPane>
                                     <Label text="Cost/night (€):" GridPane.rowIndex="9" />
                                     <TextField fx:id="plotCostField" GridPane.columnIndex="1" GridPane.rowIndex="9" />
                                     <Label text="Photo URL:" GridPane.rowIndex="10" />
@@ -340,7 +363,25 @@
                                     <Label text="Nights:" GridPane.rowIndex="4" />
                                     <TextField fx:id="sfNightsField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                     <Label text="Facilities:" GridPane.rowIndex="5" />
-                                    <TextField fx:id="sfFacilitiesField" promptText="Pool, Air Conditioning" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <FlowPane fx:id="sfFacilitiesPane" hgap="10.0" vgap="6.0" prefWrapLength="220.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                       <children>
+                                          <CheckBox text="Pool" />
+                                          <CheckBox text="Gym" />
+                                          <CheckBox text="WiFi" />
+                                          <CheckBox text="Shop" />
+                                          <CheckBox text="Laundry" />
+                                          <CheckBox text="Spa" />
+                                          <CheckBox text="Restaurant" />
+                                          <CheckBox text="Playground" />
+                                          <CheckBox text="Air Conditioning" />
+                                          <CheckBox text="Heating" />
+                                          <CheckBox text="TV" />
+                                          <CheckBox text="Kitchen" />
+                                          <CheckBox text="Hot Tub" />
+                                          <CheckBox text="Water Tap" />
+                                          <CheckBox text="BBQ" />
+                                       </children>
+                                    </FlowPane>
                                     <Label text="Type:" GridPane.rowIndex="6" />
                                     <ComboBox fx:id="sfTypeCombo" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                     <Label text="Needs power:" GridPane.rowIndex="7" />
