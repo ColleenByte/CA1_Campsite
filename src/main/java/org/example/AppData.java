@@ -1,14 +1,12 @@
 package org.example;
 
-/**
- * Holds all the data in the system. This is the one object that gets saved/loaded with XStream.
- */
+/** All the system data. This is what gets saved/loaded. */
 public class AppData {
 
     private MyLinkedList<Campsite> campsites = new MyLinkedList<>();
     private MyLinkedList<Guest> guests = new MyLinkedList<>();
 
-    // counters used to give each new guest/booking a unique number
+    // counters for unique IDs
     private int nextGuestId = 1;
     private int nextBookingId = 1;
 
@@ -20,7 +18,7 @@ public class AppData {
         return guests;
     }
 
-    /** Returns the next guest ID and then moves the counter on by one. */
+    /** Returns the next ID and increments the counter. */
     public int takeNextGuestId() {
         return nextGuestId++;
     }

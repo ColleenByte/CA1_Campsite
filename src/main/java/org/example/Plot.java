@@ -2,14 +2,10 @@ package org.example;
 
 import java.time.LocalDate;
 
-/**
- * A plot/pitch inside a camping area.
- * It can be a static dwelling (mobile home, bungalow, apartment) or an empty pitch.
- * Each plot keeps its own list of bookings, sorted by start date.
- */
+/** A plot/pitch in a camping area: a static dwelling or an empty pitch. */
 public class Plot {
 
-    // the plot types used in the drop down boxes
+    // plot types
     public static final String MOBILE_HOME = "Static Mobile Home";
     public static final String BUNGALOW = "Bungalow";
     public static final String APARTMENT = "Apartment";
@@ -20,9 +16,9 @@ public class Plot {
     private boolean powered;
     private int bedrooms;
     private int beds;
-    private double size;          // in square metres
-    private String facilities;    // e.g. "Air Conditioning, WiFi"
-    private double costPerNight;  // in euro
+    private double size;          // m2
+    private String facilities;    // comma separated
+    private double costPerNight;  // euro
     private String photoUrl;
     private MyLinkedList<Booking> bookings;
 
@@ -42,7 +38,7 @@ public class Plot {
             this.bedrooms = bedrooms;
             this.beds = beds;
         } else {
-            // empty pitches have no bedrooms or beds
+            // empty pitches have no bedrooms/beds
             this.powered = powered;
             this.bedrooms = 0;
             this.beds = 0;
@@ -54,13 +50,10 @@ public class Plot {
         return !EMPTY_PITCH.equals(type);
     }
 
-    /**
-     * Checks if the plot is free between two dates.
-     * The end date is the check-out day, so a new booking can start on the day another one ends.
-     */
+    /** True if the plot is free between the dates (end date = check-out day). */
     public boolean isAvailable(LocalDate start, LocalDate end) {
         for (Booking b : bookings) {
-            // two bookings overlap if each one starts before the other one ends
+            // overlap = each starts before the other ends
             if (start.isBefore(b.getEndDate()) && b.getStartDate().isBefore(end)) {
                 return false;
             }
@@ -68,15 +61,20 @@ public class Plot {
         return true;
     }
 
-    /** Adds a booking, keeping the list in order of start date. */
+    /**
+     * Sorter: adds a booking in start date order (insertion sort, one item at a time).
+     * The list is always sorted, so we just find the right spot and insert there.
+     */
     public void addBooking(Booking booking) {
         int index = 0;
+        // walk the list until we reach a booking that starts later than the new one
         for (Booking b : bookings) {
             if (booking.getStartDate().isBefore(b.getStartDate())) {
-                break; // found the spot to insert it
+                break; // new booking goes before b
             }
-            index++;
+            index++; // same or earlier date, keep going (equal dates stay in the order added)
         }
+        // insert at that position (or at the end if no later booking was found)
         bookings.add(index, booking);
     }
 
@@ -84,12 +82,12 @@ public class Plot {
         return bookings.remove(booking);
     }
 
-    /** Checks if the plot has a facility in its facilities text. */
+    /** True if the facilities text contains this facility. */
     public boolean hasFacility(String facility) {
         return facilities != null && facilities.toLowerCase().contains(facility.toLowerCase().trim());
     }
 
-    /** Works out the cost of staying for a number of nights. */
+    /** Cost for a number of nights. */
     public double getCostFor(long nights) {
         return nights * costPerNight;
     }

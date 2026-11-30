@@ -1,13 +1,10 @@
 package org.example;
 
-/**
- * A single node in my linked list.
- * Each node holds one piece of data and a link to the next node.
- */
+/** A node in my linked list: data plus a link to the next node. */
 public class MyNode<T> {
 
-    private T data;          // the object stored in this node
-    private MyNode<T> next;  // the next node in the list (null if this is the last one)
+    private T data;
+    private MyNode<T> next;  // null if last
 
     public MyNode(T data) {
         this.data = data;

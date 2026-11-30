@@ -1,19 +1,15 @@
 package org.example;
 
-import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.io.xml.DomDriver;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/**
- * This class does all the work of the system (adding, booking, cancelling, searching,
- * reports, saving and loading). The GUI controller calls these methods,
- * so none of the data is stored in the JavaFX components.
- */
+import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.io.xml.DomDriver;
+
+/** All the system logic. The GUI calls these methods; no data is kept in the GUI. */
 public class CampsiteManager {
 
     public static final String ANY_TYPE = "Any";
@@ -36,7 +32,7 @@ public class CampsiteManager {
     //  Adding things
     // =====================================================================
 
-    /** Finds a campsite by name (ignores case). Returns null if not found. */
+    /** Finds a campsite by name (ignores case), or null. */
     public Campsite findCampsite(String name) {
         for (Campsite c : data.getCampsites()) {
             if (c.getName().equalsIgnoreCase(name)) {
@@ -46,7 +42,7 @@ public class CampsiteManager {
         return null;
     }
 
-    /** Adds a campsite. Returns false if a campsite with that name already exists. */
+    /** Adds a campsite. Returns false if the name is taken. */
     public boolean addCampsite(Campsite campsite) {
         if (findCampsite(campsite.getName()) != null) {
             return false;
@@ -55,16 +51,16 @@ public class CampsiteManager {
         return true;
     }
 
-    /** Adds a camping area to a campsite. Returns false if the campsite doesn't exist or the ID is taken. */
+    /** Adds an area. Returns false if no such campsite or the ID is taken. */
     public boolean addArea(String campsiteName, CampingArea area) {
         Campsite campsite = findCampsite(campsiteName);
         if (campsite == null) {
             return false;
         }
-        return campsite.addArea(area); // this checks the ID is unique in the campsite
+        return campsite.addArea(area);
     }
 
-    /** Adds a plot to a camping area. Returns false if the area doesn't exist or the plot ID is taken. */
+    /** Adds a plot. Returns false if no such area or the ID is taken. */
     public boolean addPlot(String campsiteName, String areaId, Plot plot) {
         Campsite campsite = findCampsite(campsiteName);
         if (campsite == null) {
@@ -77,7 +73,7 @@ public class CampsiteManager {
         return area.addPlot(plot);
     }
 
-    /** Creates a new guest with the next available ID and adds them to the system. */
+    /** Creates and adds a guest with the next ID. */
     public Guest addGuest(String name, LocalDate dateOfBirth, String address,
                           String phone, String email, String notes) {
         Guest guest = new Guest(data.takeNextGuestId(), name, dateOfBirth, address, phone, email, notes);
@@ -85,7 +81,7 @@ public class CampsiteManager {
         return guest;
     }
 
-    /** Finds a guest by ID. Returns null if not found. */
+    /** Finds a guest by ID, or null. */
     public Guest findGuest(int guestId) {
         for (Guest g : data.getGuests()) {
             if (g.getGuestId() == guestId) {
@@ -99,17 +95,14 @@ public class CampsiteManager {
     //  Bookings
     // =====================================================================
 
-    /**
-     * Checks if a plot suits what the guest wants and is free on those dates.
-     */
+    /** True if the plot meets the guest's needs and is free on those dates. */
     public boolean plotSuits(Plot plot, LocalDate start, LocalDate end, int numGuests,
                              String type, boolean needsPower, double minSize,
                              int minBedrooms, double budget) {
-        // type has to match (unless they said "Any")
+        // type must match unless "Any"
         if (type != null && !type.equals(ANY_TYPE) && !plot.getType().equals(type)) {
             return false;
         }
-        // must have power if they need it
         if (needsPower && !plot.isPowered()) {
             return false;
         }
@@ -119,30 +112,28 @@ public class CampsiteManager {
         if (plot.getBedrooms() < minBedrooms) {
             return false;
         }
-        // a static dwelling needs enough beds for everyone (empty pitches use their own tents etc.)
+        // static dwellings need a bed per guest
         if (plot.isStatic() && plot.getBeds() < numGuests) {
             return false;
         }
-        // total price for the stay must be within budget
+        // within budget
         long nights = ChronoUnit.DAYS.between(start, end);
         if (plot.getCostFor(nights) > budget) {
             return false;
         }
-        // finally, it can't already be booked on those dates
+        // not already booked
         return plot.isAvailable(start, end);
     }
 
-    /** Same as above but uses the preferences stored in an existing booking. */
+    /** plotSuits using a booking's stored preferences. */
     private boolean plotSuitsBooking(Plot plot, Booking b) {
         return plotSuits(plot, b.getStartDate(), b.getEndDate(), b.getNumGuests(), b.getPreferredType(),
                 b.isNeedsPower(), b.getMinSize(), b.getMinBedrooms(), b.getBudget());
     }
 
     /**
-     * Makes a booking in a camping area.
-     * It searches every plot in the area and books the first one that suits.
-     * Returns the booking, or null if no suitable plot is free.
-     * Throws IllegalArgumentException if the details are wrong (e.g. unknown guest, bad dates).
+     * Books the first suitable plot in the area.
+     * Returns null if none is free; throws IllegalArgumentException on bad input.
      */
     public Booking makeBooking(int guestId, String campsiteName, String areaId,
                                LocalDate start, LocalDate end, int numGuests, String type,
@@ -164,7 +155,6 @@ public class CampsiteManager {
             throw new IllegalArgumentException("Number of guests must be at least 1");
         }
 
-        // go through each plot in the area until we find one that suits
         for (Plot plot : area.getPlots()) {
             if (plotSuits(plot, start, end, numGuests, type, needsPower, minSize, minBedrooms, budget)) {
                 Booking booking = new Booking(data.takeNextBookingId(), guestId, start, end,
@@ -173,17 +163,17 @@ public class CampsiteManager {
                 return booking;
             }
         }
-        return null; // nothing suitable
+        return null;
     }
 
-    /** Stores the booking on the plot and on the guest's record. */
+    /** Adds the booking to the plot and the guest. */
     private void recordBooking(Booking booking, Guest guest, Campsite campsite, CampingArea area, Plot plot) {
         booking.assignTo(campsite, area, plot);
         plot.addBooking(booking);
         guest.getBookings().add(booking);
     }
 
-    /** Makes sure the dates make sense. */
+    /** Checks both dates are set and end is after start. */
     private void checkDates(LocalDate start, LocalDate end) {
         if (start == null || end == null) {
             throw new IllegalArgumentException("Please pick both dates");
@@ -193,7 +183,7 @@ public class CampsiteManager {
         }
     }
 
-    /** Searches every plot in the system for a booking with this ID. Returns null if not found. */
+    /** Finds a booking by ID, or null. */
     public Booking findBooking(int bookingId) {
         Plot plot = findPlotWithBooking(bookingId);
         if (plot == null) {
@@ -207,7 +197,7 @@ public class CampsiteManager {
         return null;
     }
 
-    /** Finds the plot that holds a booking with this ID. */
+    /** Finds the plot holding this booking, or null. */
     private Plot findPlotWithBooking(int bookingId) {
         for (Campsite c : data.getCampsites()) {
             for (CampingArea a : c.getCampingAreas()) {
@@ -223,10 +213,7 @@ public class CampsiteManager {
         return null;
     }
 
-    /**
-     * Cancels a pending booking. It is removed from its plot and from the guest's record.
-     * Returns false if the booking doesn't exist or is already complete.
-     */
+    /** Cancels a pending booking. Returns false if not found or already complete. */
     public boolean cancelBooking(int bookingId) {
         Plot plot = findPlotWithBooking(bookingId);
         if (plot == null) {
@@ -234,7 +221,7 @@ public class CampsiteManager {
         }
         Booking booking = findBooking(bookingId);
         if (!booking.isPending()) {
-            return false; // can't cancel a holiday that has already happened
+            return false; // already complete
         }
         plot.removeBooking(booking);
 
@@ -250,10 +237,8 @@ public class CampsiteManager {
     // =====================================================================
 
     /**
-     * Removes a plot from a camping area.
-     * Any pending bookings are moved to another suitable plot in any area of the same campsite.
-     * If a booking can't be moved it is cancelled.
-     * Returns a message saying what happened.
+     * Removes a plot. Pending bookings move to another suitable plot in the same campsite,
+     * or are cancelled if none suits. Returns a summary message.
      */
     public String removePlot(String campsiteName, String areaId, String plotId) {
         Campsite campsite = findCampsite(campsiteName);
@@ -269,7 +254,7 @@ public class CampsiteManager {
             return "Plot/pitch not found.";
         }
 
-        // take the plot out first so it isn't picked as a new home for its own bookings
+        // remove first so it can't be picked for its own bookings
         area.getPlots().remove(plot);
 
         String report = "Removed plot/pitch " + plotId + ".\n";
@@ -278,11 +263,10 @@ public class CampsiteManager {
 
         for (Booking booking : plot.getBookings()) {
             if (!booking.isPending()) {
-                continue; // past bookings stay on the guest's record as history
+                continue; // past bookings stay as history
             }
 
             boolean found = false;
-            // look through every area and plot in the same campsite
             for (CampingArea otherArea : campsite.getCampingAreas()) {
                 for (Plot otherPlot : otherArea.getPlots()) {
                     if (!found && plotSuitsBooking(otherPlot, booking)) {
@@ -297,7 +281,7 @@ public class CampsiteManager {
             }
 
             if (!found) {
-                // nowhere to move it, so the booking has to be cancelled
+                // nowhere to move it, so cancel
                 Guest guest = findGuest(booking.getGuestId());
                 if (guest != null) {
                     guest.getBookings().remove(booking);
@@ -316,7 +300,7 @@ public class CampsiteManager {
     //  Viewing bookings
     // =====================================================================
 
-    /** Lists the pending bookings in one campsite, grouped by area then plot. */
+    /** Pending bookings in one campsite, by area then plot. */
     public String getPendingBookingsReport(String campsiteName) {
         Campsite campsite = findCampsite(campsiteName);
         if (campsite == null) {
@@ -350,7 +334,7 @@ public class CampsiteManager {
         return report;
     }
 
-    /** Lists the pending bookings for every campsite in the system. */
+    /** Pending bookings for every campsite. */
     public String getAllPendingBookingsReport() {
         if (data.getCampsites().isEmpty()) {
             return "There are no campsites in the system.";
@@ -362,7 +346,7 @@ public class CampsiteManager {
 
         for (Campsite c : data.getCampsites()) {
             report += getPendingBookingsReport(c.getName()) + "\n";
-            // add this campsite's numbers to the overall totals
+            // add to overall totals
             for (CampingArea a : c.getCampingAreas()) {
                 for (Plot p : a.getPlots()) {
                     for (Booking b : p.getBookings()) {
@@ -379,7 +363,7 @@ public class CampsiteManager {
         return report;
     }
 
-    /** Shows a guest's details and all their pending and past bookings. */
+    /** A guest's details plus pending and past bookings. */
     public String getGuestRecord(int guestId) {
         Guest guest = findGuest(guestId);
         if (guest == null) {
@@ -417,14 +401,9 @@ public class CampsiteManager {
     // =====================================================================
 
     /**
-     * Searches every campsite for the best place to stay.
-     * - The campsite must have at least minStars.
-     * - Every required facility must be at the campsite or on the plot.
-     * - The plot must suit the guests and be within budget.
-     * It tries the wanted start date first; if nothing is free it moves the dates
-     * forward one day at a time (up to flexibleDays). Out of the plots found on the
-     * earliest possible date, the cheapest one is picked.
-     * Returns null if nothing is found.
+     * Finds the best plot across all campsites (enough stars, facilities, suits guests, in budget).
+     * Tries the start date, then shifts forward a day at a time up to flexibleDays.
+     * Returns the cheapest match on the earliest date that works, or null.
      */
     public SmartFindResult smartFind(int numGuests, double budget, int minStars, LocalDate start,
                                      int nights, String requiredFacilities, String type,
@@ -453,7 +432,8 @@ public class CampsiteManager {
                             continue;
                         }
                         double cost = p.getCostFor(nights);
-                        // keep the cheapest one (if the same price, keep the one with more stars)
+                        // Sorter: keep a running "best" instead of sorting every match.
+                        // Sorted by cost (lowest first), then by stars (highest first) on a tie.
                         if (best == null || cost < best.getTotalCost()
                                 || (cost == best.getTotalCost() && c.getStars() > best.getCampsite().getStars())) {
                             best = new SmartFindResult(c, a, p, tryStart, tryEnd, cost);
@@ -463,16 +443,13 @@ public class CampsiteManager {
             }
 
             if (best != null) {
-                return best; // found something on this date, so stop looking
+                return best; // earliest date wins
             }
         }
         return null;
     }
 
-    /**
-     * Splits text like "pool, air conditioning" into a list of separate facilities.
-     * (I don't use String.split() because it returns an array, and arrays aren't allowed.)
-     */
+    /** Splits "pool, wifi" into a list of trimmed facilities. */
     public MyLinkedList<String> splitFacilities(String text) {
         MyLinkedList<String> list = new MyLinkedList<>();
         if (text == null) {
@@ -483,7 +460,7 @@ public class CampsiteManager {
             int comma = rest.indexOf(',');
             String part;
             if (comma == -1) {
-                part = rest;   // last one
+                part = rest; // last one
                 rest = "";
             } else {
                 part = rest.substring(0, comma);
@@ -496,7 +473,7 @@ public class CampsiteManager {
         return list;
     }
 
-    /** Checks each required facility is either at the campsite or on the plot. */
+    /** True if every facility is at the campsite or on the plot. */
     private boolean hasAllFacilities(Campsite c, Plot p, MyLinkedList<String> facilities) {
         for (String f : facilities) {
             if (!c.hasFacility(f) && !p.hasFacility(f)) {
@@ -506,14 +483,14 @@ public class CampsiteManager {
         return true;
     }
 
-    /** Books the plot that smart find came up with. */
+    /** Books a smart find result. */
     public Booking bookSmartFindResult(int guestId, SmartFindResult result, int numGuests,
                                        String type, boolean needsPower, double budget) {
         Guest guest = findGuest(guestId);
         if (guest == null) {
             throw new IllegalArgumentException("No guest with ID " + guestId);
         }
-        // double check the plot is still free
+        // still free?
         if (!result.getPlot().isAvailable(result.getStartDate(), result.getEndDate())) {
             return null;
         }
@@ -527,21 +504,20 @@ public class CampsiteManager {
     //  Reset, save and load
     // =====================================================================
 
-    /** Clears all data in the system. */
+    /** Clears all data. */
     public void reset() {
         data = new AppData();
     }
 
-    /** Sets up XStream and tells it which classes it is allowed to load. */
+    /** XStream set up to only load my classes and LocalDate (for security). */
     private XStream createXStream() {
         XStream xstream = new XStream(new DomDriver());
-        // for security XStream only loads classes it's told are safe: my own classes and LocalDate
         xstream.addPermission(type -> type != null
                 && (type.getName().startsWith("org.example.") || type == LocalDate.class));
         return xstream;
     }
 
-    /** Adds some example campsites, plots, guests and bookings so the system can be demoed quickly. */
+    /** Adds example data for demos. */
     public void addSampleData() {
         Campsite lakeside = new Campsite("Lakeside Park", "1 Shore Road, Killarney", 4,
                 "064 123 4567", "Pool, Shop, WiFi, Laundry");
@@ -578,12 +554,12 @@ public class CampsiteManager {
                 today.plusDays(20), today.plusDays(23), 2, ANY_TYPE, false, 0, 0, 500);
         makeBooking(john.getGuestId(), "Pleasant View", "Family Area",
                 today.plusDays(5), today.plusDays(7), 2, Plot.EMPTY_PITCH, true, 0, 0, 200);
-        // a past booking so the guest record shows some history
+        // a past booking, to show history
         makeBooking(mary.getGuestId(), "Pleasant View", "Family Area",
                 today.minusDays(30), today.minusDays(25), 4, Plot.APARTMENT, true, 0, 2, 1000);
     }
 
-    /** Saves all the data to an XML file. */
+    /** Saves all data to XML. */
     public void save(File file) throws IOException {
         XStream xstream = createXStream();
         try (FileWriter writer = new FileWriter(file)) {
@@ -591,7 +567,7 @@ public class CampsiteManager {
         }
     }
 
-    /** Loads all the data from an XML file (replacing whatever is in the system now). */
+    /** Loads all data from XML, replacing current data. */
     public void load(File file) {
         XStream xstream = createXStream();
         data = (AppData) xstream.fromXML(file);

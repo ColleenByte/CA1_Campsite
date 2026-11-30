@@ -1,11 +1,9 @@
 package org.example;
 
-/**
- * A camping area inside a campsite. Each area has its own list of plots/pitches.
- */
+/** A camping area in a campsite, with its own plots. */
 public class CampingArea {
 
-    private String areaId;       // e.g. "Lake View Area 1" (must be unique inside its campsite)
+    private String areaId;       // unique within the campsite
     private String description;
     private MyLinkedList<Plot> plots;
 
@@ -15,7 +13,7 @@ public class CampingArea {
         this.plots = new MyLinkedList<>();
     }
 
-    /** Looks for a plot in this area by its identifier (ignores case). */
+    /** Finds a plot by ID (ignores case). */
     public Plot findPlot(String plotId) {
         for (Plot plot : plots) {
             if (plot.getPlotId().equalsIgnoreCase(plotId)) {
@@ -25,7 +23,7 @@ public class CampingArea {
         return null;
     }
 
-    /** Adds a plot if the identifier isn't already used in this area. Returns true if added. */
+    /** Adds a plot if its ID is unused. Returns true if added. */
     public boolean addPlot(Plot plot) {
         if (findPlot(plot.getPlotId()) != null) {
             return false;

@@ -1,15 +1,13 @@
 package org.example;
 
-/**
- * A campsite. Each campsite has its own list of camping areas.
- */
+/** A campsite, with its own camping areas. */
 public class Campsite {
 
     private String name;
     private String address;
     private int stars;
     private String contact;
-    private String facilities; // e.g. "Pool, Gym, WiFi" (comma separated)
+    private String facilities; // comma separated
     private MyLinkedList<CampingArea> campingAreas;
 
     public Campsite(String name, String address, int stars, String contact, String facilities) {
@@ -21,29 +19,26 @@ public class Campsite {
         this.campingAreas = new MyLinkedList<>();
     }
 
-    /** Looks for a camping area in this campsite by its identifier (ignores case). */
+    /** Finds an area by ID (ignores case). */
     public CampingArea findArea(String areaId) {
         for (CampingArea area : campingAreas) {
             if (area.getAreaId().equalsIgnoreCase(areaId)) {
                 return area;
             }
         }
-        return null; // not found
+        return null;
     }
 
-    /**
-     * Adds a camping area, but only if no other area in this campsite has the same identifier.
-     * Returns true if it was added.
-     */
+    /** Adds an area if its ID is unused. Returns true if added. */
     public boolean addArea(CampingArea area) {
         if (findArea(area.getAreaId()) != null) {
-            return false; // identifier already used in this campsite
+            return false;
         }
         campingAreas.add(area);
         return true;
     }
 
-    /** Checks if the campsite has a facility (e.g. "pool") in its facilities text. */
+    /** True if the facilities text contains this facility. */
     public boolean hasFacility(String facility) {
         return facilities != null && facilities.toLowerCase().contains(facility.toLowerCase().trim());
     }
@@ -94,7 +89,7 @@ public class Campsite {
         return campingAreas;
     }
 
-    /** Full details, used in the drill-down view. */
+    /** Details for the drill-down view. */
     public String getDetails() {
         return "Campsite: " + name
                 + "\nAddress: " + address
@@ -104,7 +99,7 @@ public class Campsite {
                 + "\nCamping areas: " + campingAreas.size();
     }
 
-    /** Short text used in the tree view. */
+    /** Text for the tree view. */
     @Override
     public String toString() {
         return name + " (" + stars + " stars)";

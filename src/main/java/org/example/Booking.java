@@ -3,11 +3,7 @@ package org.example;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/**
- * A booking made by a guest for a plot/pitch.
- * It also stores the guest's preferences, so that if the plot is removed
- * the booking can be moved to another plot that still suits them.
- */
+/** A guest's booking for a plot. Stores preferences so it can be moved if the plot is removed. */
 public class Booking {
 
     private int bookingId;
@@ -15,16 +11,16 @@ public class Booking {
     private String campsiteName;
     private String areaId;
     private String plotId;
-    private LocalDate startDate; // check-in day
-    private LocalDate endDate;   // check-out day
+    private LocalDate startDate; // check-in
+    private LocalDate endDate;   // check-out
 
-    // the guest's preferences
+    // preferences
     private int numGuests;
     private String preferredType; // a plot type, or "Any"
     private boolean needsPower;
     private double minSize;
     private int minBedrooms;
-    private double budget;        // the most they want to pay for the whole stay
+    private double budget;        // max for the whole stay
 
     private double totalCost;
 
@@ -43,17 +39,17 @@ public class Booking {
         this.budget = budget;
     }
 
-    /** Number of nights between the start and end date. */
+    /** Number of nights. */
     public long getNights() {
         return ChronoUnit.DAYS.between(startDate, endDate);
     }
 
-    /** A booking is pending if it hasn't finished yet (the check-out day is today or later). */
+    /** Pending if check-out is today or later. */
     public boolean isPending() {
         return !endDate.isBefore(LocalDate.now());
     }
 
-    /** Records which plot this booking is for and works out the price. */
+    /** Sets the plot for this booking and works out the price. */
     public void assignTo(Campsite campsite, CampingArea area, Plot plot) {
         this.campsiteName = campsite.getName();
         this.areaId = area.getAreaId();

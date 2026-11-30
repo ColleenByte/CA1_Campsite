@@ -6,10 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/**
- * Starts the JavaFX application and loads the screen from main.fxml
- * (the screen was laid out so it can be edited in Scene Builder).
- */
+/** Starts the JavaFX app and loads main.fxml. */
 public class App extends Application {
 
     @Override

@@ -2,9 +2,7 @@ package org.example;
 
 import java.time.LocalDate;
 
-/**
- * A guest. A guest can have many bookings across different campsites.
- */
+/** A guest, who can have many bookings. */
 public class Guest {
 
     private int guestId;
@@ -13,7 +11,7 @@ public class Guest {
     private String address;
     private String phone;
     private String email;
-    private String notes; // any other information (e.g. "travelling with a dog")
+    private String notes; // any extra info
     private MyLinkedList<Booking> bookings;
 
     public Guest(int guestId, String name, LocalDate dateOfBirth, String address,

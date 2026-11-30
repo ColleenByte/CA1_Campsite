@@ -1,0 +1,103 @@
+<org.example.AppData>
+  <campsites>
+    <head>
+      <data class="org.example.Campsite">
+        <name>Sunnt Views</name>
+        <address>ADda</address>
+        <stars>3</stars>
+        <contact>ASsaSA</contact>
+        <facilities>Pool, Gym,</facilities>
+        <campingAreas>
+          <head>
+            <data class="org.example.CampingArea">
+              <areaId>lAKE vIEW 1</areaId>
+              <description></description>
+              <plots>
+                <head>
+                  <data class="org.example.Plot">
+                    <plotId>123010230132</plotId>
+                    <type>Apartment</type>
+                    <powered>true</powered>
+                    <bedrooms>1</bedrooms>
+                    <beds>2</beds>
+                    <size>4.0</size>
+                    <facilities>AASAOS</facilities>
+                    <costPerNight>444.0</costPerNight>
+                    <photoUrl></photoUrl>
+                    <bookings>
+                      <head>
+                        <data class="org.example.Booking">
+                          <bookingId>2</bookingId>
+                          <guestId>1</guestId>
+                          <campsiteName>Sunnt Views</campsiteName>
+                          <areaId>lAKE vIEW 1</areaId>
+                          <plotId>123010230132</plotId>
+                          <startDate>2026-11-03</startDate>
+                          <endDate>2026-11-04</endDate>
+                          <numGuests>2</numGuests>
+                          <preferredType>Any</preferredType>
+                          <needsPower>false</needsPower>
+                          <minSize>0.0</minSize>
+                          <minBedrooms>0</minBedrooms>
+                          <budget>500.0</budget>
+                          <totalCost>444.0</totalCost>
+                        </data>
+                        <next>
+                          <data class="org.example.Booking">
+                            <bookingId>1</bookingId>
+                            <guestId>1</guestId>
+                            <campsiteName>Sunnt Views</campsiteName>
+                            <areaId>lAKE vIEW 1</areaId>
+                            <plotId>123010230132</plotId>
+                            <startDate>2026-11-05</startDate>
+                            <endDate>2026-11-07</endDate>
+                            <numGuests>2</numGuests>
+                            <preferredType>Apartment</preferredType>
+                            <needsPower>true</needsPower>
+                            <minSize>2.0</minSize>
+                            <minBedrooms>1</minBedrooms>
+                            <budget>1000.0</budget>
+                            <totalCost>888.0</totalCost>
+                          </data>
+                        </next>
+                      </head>
+                      <size>2</size>
+                    </bookings>
+                  </data>
+                </head>
+                <size>1</size>
+              </plots>
+            </data>
+          </head>
+          <size>1</size>
+        </campingAreas>
+      </data>
+    </head>
+    <size>1</size>
+  </campsites>
+  <guests>
+    <head>
+      <data class="org.example.Guest">
+        <guestId>1</guestId>
+        <name>Jerry Collins</name>
+        <dateOfBirth>2026-11-04</dateOfBirth>
+        <address>X35nd</address>
+        <phone>08739785646</phone>
+        <email>k0026785@kingler.com</email>
+        <notes></notes>
+        <bookings>
+          <head>
+            <data class="org.example.Booking" reference="../../../../../../campsites/head/data/campingAreas/head/data/plots/head/data/bookings/head/next/data"/>
+            <next>
+              <data class="org.example.Booking" reference="../../../../../../../campsites/head/data/campingAreas/head/data/plots/head/data/bookings/head/data"/>
+            </next>
+          </head>
+          <size>2</size>
+        </bookings>
+      </data>
+    </head>
+    <size>1</size>
+  </guests>
+  <nextGuestId>2</nextGuestId>
+  <nextBookingId>3</nextBookingId>
+</org.example.AppData>

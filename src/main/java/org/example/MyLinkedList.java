@@ -3,16 +3,11 @@ package org.example;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/**
- * My own generic singly linked list.
- * This is used instead of ArrayList/LinkedList for every list in the system.
- * It implements Iterable so I can use it in a for-each loop
- * (Iterable is not part of the Collection interface so it is allowed).
- */
+/** My own generic singly linked list, used for every list in the system. */
 public class MyLinkedList<T> implements Iterable<T> {
 
-    private MyNode<T> head; // first node in the list
-    private int size;       // how many items are in the list
+    private MyNode<T> head; // first node
+    private int size;
 
     public MyLinkedList() {
         head = null;
@@ -24,10 +19,10 @@ public class MyLinkedList<T> implements Iterable<T> {
         MyNode<T> newNode = new MyNode<>(item);
 
         if (head == null) {
-            // list is empty so the new node becomes the head
+            // empty list
             head = newNode;
         } else {
-            // walk to the last node and attach the new node after it
+            // walk to the end and attach
             MyNode<T> current = head;
             while (current.getNext() != null) {
                 current = current.getNext();
@@ -46,11 +41,11 @@ public class MyLinkedList<T> implements Iterable<T> {
         MyNode<T> newNode = new MyNode<>(item);
 
         if (index == 0) {
-            // inserting at the front
+            // insert at front
             newNode.setNext(head);
             head = newNode;
         } else {
-            // find the node just before the position we want
+            // find the node before the position
             MyNode<T> current = head;
             for (int i = 0; i < index - 1; i++) {
                 current = current.getNext();
@@ -82,11 +77,11 @@ public class MyLinkedList<T> implements Iterable<T> {
 
         T removed;
         if (index == 0) {
-            // removing the head, so the second node becomes the head
+            // remove head
             removed = head.getData();
             head = head.getNext();
         } else {
-            // find the node before the one we want to remove and skip over it
+            // skip over the node
             MyNode<T> current = head;
             for (int i = 0; i < index - 1; i++) {
                 current = current.getNext();
@@ -98,24 +93,19 @@ public class MyLinkedList<T> implements Iterable<T> {
         return removed;
     }
 
-    /**
-     * Removes a specific object from the list.
-     * Returns true if it was found and removed.
-     * (Uses == so it removes that exact object.)
-     */
+    /** Removes this exact object (==). Returns true if found. */
     public boolean remove(T item) {
         if (head == null) {
             return false;
         }
 
-        // special case: the item is the head
+        // item is the head
         if (head.getData() == item) {
             head = head.getNext();
             size--;
             return true;
         }
 
-        // otherwise look through the rest of the list
         MyNode<T> current = head;
         while (current.getNext() != null) {
             if (current.getNext().getData() == item) {
@@ -128,7 +118,7 @@ public class MyLinkedList<T> implements Iterable<T> {
         return false; // not found
     }
 
-    /** Returns the position of an object in the list, or -1 if it isn't there. */
+    /** Position of the object, or -1 if not found. */
     public int indexOf(T item) {
         MyNode<T> current = head;
         int index = 0;
@@ -142,7 +132,6 @@ public class MyLinkedList<T> implements Iterable<T> {
         return -1;
     }
 
-    /** Returns true if the object is in the list. */
     public boolean contains(T item) {
         return indexOf(item) != -1;
     }
@@ -155,13 +144,12 @@ public class MyLinkedList<T> implements Iterable<T> {
         return size == 0;
     }
 
-    /** Empties the list. */
     public void clear() {
         head = null;
         size = 0;
     }
 
-    /** Lets me use "for (T item : list)" loops. */
+    /** Allows for-each loops. */
     @Override
     public Iterator<T> iterator() {
         return new Iterator<T>() {

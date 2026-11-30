@@ -11,17 +11,13 @@ import javafx.scene.input.MouseEvent;
 
 import java.io.File;
 
-/**
- * Controller for main.fxml.
- * It reads what the user typed, calls the CampsiteManager, and shows the result.
- * All the real data is kept in the CampsiteManager, not in the GUI.
- */
+/** Controller for main.fxml. Reads input, calls CampsiteManager, shows results. */
 public class MainController {
 
     private static final String SAVE_FILE = "campsiteData.xml";
 
     private CampsiteManager manager = new CampsiteManager();
-    private SmartFindResult lastSmartFind; // remembered so the "Book It" button can use it
+    private SmartFindResult lastSmartFind; // used by "Book It"
 
     // ---------- Campsites tab ----------
     @FXML private TextField csNameField, csAddressField, csContactField, csFacilitiesField;
@@ -67,7 +63,7 @@ public class MainController {
     // ---------- Status bar ----------
     @FXML private Label statusLabel;
 
-    /** Runs automatically after the FXML is loaded. Fills in the drop down boxes. */
+    /** Runs after FXML loads. Fills the drop downs. */
     @FXML
     public void initialize() {
         for (int i = 1; i <= 5; i++) {
@@ -80,7 +76,7 @@ public class MainController {
         plotTypeCombo.getItems().addAll(Plot.MOBILE_HOME, Plot.BUNGALOW, Plot.APARTMENT, Plot.EMPTY_PITCH);
         plotTypeCombo.setValue(Plot.EMPTY_PITCH);
 
-        // the booking and smart find boxes also have an "Any" option
+        // booking and smart find also allow "Any"
         bookTypeCombo.getItems().addAll(CampsiteManager.ANY_TYPE,
                 Plot.MOBILE_HOME, Plot.BUNGALOW, Plot.APARTMENT, Plot.EMPTY_PITCH);
         bookTypeCombo.setValue(CampsiteManager.ANY_TYPE);
@@ -88,7 +84,7 @@ public class MainController {
                 Plot.MOBILE_HOME, Plot.BUNGALOW, Plot.APARTMENT, Plot.EMPTY_PITCH);
         sfTypeCombo.setValue(CampsiteManager.ANY_TYPE);
 
-        // when something is clicked in the tree, show its details
+        // show details of the clicked tree item
         drillTree.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldItem, newItem) -> showDetails(newItem));
 
@@ -141,7 +137,7 @@ public class MainController {
         }
     }
 
-    /** When a campsite is picked on the plot form, show that campsite's areas. */
+    /** Shows the chosen campsite's areas on the plot form. */
     @FXML
     private void handlePlotCampsiteChanged(ActionEvent event) {
         fillAreaCombo(plotAreaCombo, plotCampsiteCombo.getValue());
@@ -219,12 +215,12 @@ public class MainController {
         }
     }
 
-    /** Clicking a guest in the list shows their record. */
+    /** Shows the clicked guest's record. */
     @FXML
     private void handleGuestListClicked(MouseEvent event) {
         int index = guestListView.getSelectionModel().getSelectedIndex();
         if (index >= 0) {
-            Guest guest = manager.getGuests().get(index); // list order matches my linked list
+            Guest guest = manager.getGuests().get(index); // same order as the linked list
             recordGuestIdField.setText(String.valueOf(guest.getGuestId()));
             guestRecordArea.setText(manager.getGuestRecord(guest.getGuestId()));
         }
@@ -280,7 +276,7 @@ public class MainController {
         }
     }
 
-    /** Shared by the Bookings tab and the Drill Down tab. */
+    /** Used by the Bookings and Drill Down tabs. */
     private void cancelBooking(int bookingId) {
         if (manager.cancelBooking(bookingId)) {
             bookingResultArea.setText("Booking #" + bookingId + " has been cancelled.");
@@ -323,7 +319,7 @@ public class MainController {
         buildTree();
     }
 
-    /** Builds the tree: campsites > camping areas > plots > bookings. */
+    /** Builds the tree: campsites > areas > plots > bookings. */
     private void buildTree() {
         TreeItem<Object> root = new TreeItem<>("All Campsites");
         root.setExpanded(true);
@@ -346,7 +342,7 @@ public class MainController {
         drillTree.setRoot(root);
     }
 
-    /** Shows the details of whatever was clicked in the tree. */
+    /** Shows details of the clicked tree item. */
     private void showDetails(TreeItem<Object> item) {
         plotImageView.setImage(null);
         if (item == null) {
@@ -373,13 +369,13 @@ public class MainController {
         }
     }
 
-    /** Loads the plot's photo from its URL (if it has one). */
+    /** Loads the plot's photo, if it has one. */
     private void showPhoto(String url) {
         if (url == null || url.isEmpty()) {
             return;
         }
         try {
-            plotImageView.setImage(new Image(url, true)); // true = load in the background
+            plotImageView.setImage(new Image(url, true)); // load in background
         } catch (IllegalArgumentException e) {
             setStatus("Could not load photo: " + url);
         }
@@ -403,7 +399,7 @@ public class MainController {
             showError("Please select a plot/pitch in the tree first.");
             return;
         }
-        // the plot's parent in the tree is its area, and the area's parent is the campsite
+        // plot's parent is its area; area's parent is the campsite
         Plot plot = (Plot) item.getValue();
         CampingArea area = (CampingArea) item.getParent().getValue();
         Campsite campsite = (Campsite) item.getParent().getParent().getValue();
@@ -524,7 +520,7 @@ public class MainController {
     //  Helper methods
     // =====================================================================
 
-    /** Updates every drop down box, the guest list and the tree after data changes. */
+    /** Refreshes drop downs, guest list and tree after a change. */
     private void refreshAll() {
         fillCampsiteCombo(areaCampsiteCombo);
         fillCampsiteCombo(plotCampsiteCombo);
@@ -542,7 +538,7 @@ public class MainController {
         detailsArea.clear();
     }
 
-    /** Puts every campsite name into a drop down, keeping the current choice if it still exists. */
+    /** Fills a drop down with campsite names, keeping the current choice. */
     private void fillCampsiteCombo(ComboBox<String> combo) {
         String current = combo.getValue();
         combo.getItems().clear();
@@ -556,7 +552,7 @@ public class MainController {
         }
     }
 
-    /** Puts the area IDs of one campsite into a drop down. */
+    /** Fills a drop down with a campsite's area IDs. */
     private void fillAreaCombo(ComboBox<String> combo, String campsiteName) {
         String current = combo.getValue();
         combo.getItems().clear();
@@ -573,10 +569,7 @@ public class MainController {
         }
     }
 
-    /**
-     * Reads a whole number from a text field.
-     * If the field is empty, the default is used (a default of -1 means the field is required).
-     */
+    /** Reads an int from a field. Empty uses the default (-1 = required). */
     private int readInt(TextField field, String name, int defaultValue) {
         String text = field.getText().trim();
         if (text.isEmpty()) {
@@ -596,7 +589,7 @@ public class MainController {
         }
     }
 
-    /** Same as readInt but for decimal numbers. */
+    /** Like readInt, for decimals. */
     private double readDouble(TextField field, String name, double defaultValue) {
         String text = field.getText().trim();
         if (text.isEmpty()) {
@@ -632,7 +625,7 @@ public class MainController {
         alert.showAndWait();
     }
 
-    /** Asks a yes/no question. Returns true if the user pressed OK. */
+    /** Yes/no dialog. True if OK pressed. */
     private boolean confirm(String message) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message);
         alert.setHeaderText(null);
