@@ -2,7 +2,7 @@ package org.example;
 
 import java.time.LocalDate;
 
-/** A guest, who can have many bookings. */
+// A guest, who can have many bookings++.
 public class Guest {
 
     private int guestId;
@@ -11,7 +11,7 @@ public class Guest {
     private String address;
     private String phone;
     private String email;
-    private String notes; // any extra info
+    private String notes; // any extra info e.g medical details
     private MyLinkedList<Booking> bookings;
 
     public Guest(int guestId, String name, LocalDate dateOfBirth, String address,

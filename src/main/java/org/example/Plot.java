@@ -2,7 +2,7 @@ package org.example;
 
 import java.time.LocalDate;
 
-/** A plot/pitch in a camping area: a static dwelling or an empty pitch. */
+// A plot/pitch in a camping area: a static dwelling or an empty pitch.
 public class Plot {
 
     // plot types
@@ -45,12 +45,12 @@ public class Plot {
         }
     }
 
-    /** Anything that isn't an empty pitch is a static dwelling. */
+    // Anything that isn't an empty pitch is a static dwelling
     public boolean isStatic() {
         return !EMPTY_PITCH.equals(type);
     }
 
-    /** True if the plot is free between the dates (end date = check-out day). */
+    // True if the plot is free between the dates (end date = check-out day)
     public boolean isAvailable(LocalDate start, LocalDate end) {
         for (Booking b : bookings) {
             // overlap = each starts before the other ends
@@ -61,10 +61,8 @@ public class Plot {
         return true;
     }
 
-    /**
-     * Sorter: adds a booking in start date order (insertion sort, one item at a time).
-     * The list is always sorted, so we just find the right spot and insert there.
-     */
+    // Sorter: adds a booking in start date order (insertion sort, one item at a time)
+    // The list is always sorted, so we just find the right spot and insert there
     public void addBooking(Booking booking) {
         int index = 0;
         // walk the list until we reach a booking that starts later than the new one
@@ -82,17 +80,17 @@ public class Plot {
         return bookings.remove(booking);
     }
 
-    /** True if the facilities text contains this facility. */
+    // True if the facilities text contains this facility.
     public boolean hasFacility(String facility) {
         return facilities != null && facilities.toLowerCase().contains(facility.toLowerCase().trim());
     }
 
-    /** Cost for a number of nights. */
+    // Cost for a number of nights.
     public double getCostFor(long nights) {
         return nights * costPerNight;
     }
 
-    // ---------- getters and setters ----------
+    // getters and setters
 
     public String getPlotId() {
         return plotId;

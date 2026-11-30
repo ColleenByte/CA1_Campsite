@@ -1,6 +1,6 @@
 package org.example;
 
-/** A node in my linked list: data plus a link to the next node. */
+// A node in my linked list: data plus a link to the next node.
 public class MyNode<T> {
 
     private T data;

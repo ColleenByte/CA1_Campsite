@@ -2,7 +2,7 @@ package org.example;
 
 import java.time.LocalDate;
 
-/** Result of a smart find: where, when and how much. */
+// Result of a smart find: where, when and how much.
 public class SmartFindResult {
 
     private Campsite campsite;

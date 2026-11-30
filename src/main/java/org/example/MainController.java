@@ -1,19 +1,29 @@
 package org.example;
 
+import java.io.File;
+
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TreeItem;
+import javafx.scene.control.TreeView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.Node;
 import javafx.scene.layout.FlowPane;
 
-import java.io.File;
-
-/** Controller for main.fxml. Reads input, calls CampsiteManager, shows results. */
+// Controller for main.fxml. Reads input, calls CampsiteManager, shows results.
 public class MainController {
 
     private static final String SAVE_FILE = "campsiteData.xml";
@@ -21,7 +31,7 @@ public class MainController {
     private CampsiteManager manager = new CampsiteManager();
     private SmartFindResult lastSmartFind; // used by "Book It"
 
-    // ---------- Campsites tab ----------
+    // Campsites tab
     @FXML private TextField csNameField, csAddressField, csContactField;
     @FXML private FlowPane csFacilitiesPane, plotFacilitiesPane, sfFacilitiesPane; // facility tick boxes
     @FXML private ComboBox<String> csStarsCombo;
@@ -32,14 +42,14 @@ public class MainController {
     @FXML private TextField plotIdField, plotBedroomsField, plotBedsField, plotSizeField,
             plotCostField, plotPhotoField;
 
-    // ---------- Guests tab ----------
+    // Guests tab
     @FXML private TextField guestNameField, guestAddressField, guestPhoneField, guestEmailField, guestNotesField;
     @FXML private DatePicker guestDobPicker;
     @FXML private ListView<String> guestListView;
     @FXML private TextField recordGuestIdField;
     @FXML private TextArea guestRecordArea;
 
-    // ---------- Bookings tab ----------
+    // Bookings tab
     @FXML private TextField bookGuestIdField, bookNumGuestsField, bookMinSizeField, bookMinBedroomsField, bookBudgetField;
     @FXML private ComboBox<String> bookCampsiteCombo, bookAreaCombo, bookTypeCombo;
     @FXML private DatePicker bookStartPicker, bookEndPicker;
@@ -47,26 +57,26 @@ public class MainController {
     @FXML private TextField cancelBookingIdField;
     @FXML private TextArea bookingResultArea;
 
-    // ---------- Pending bookings tab ----------
+    // Pending bookings tab
     @FXML private ComboBox<String> reportCampsiteCombo;
     @FXML private TextArea reportArea;
 
-    // ---------- Drill down tab ----------
+    // Drill down tab
     @FXML private TreeView<Object> drillTree;
     @FXML private TextArea detailsArea;
     @FXML private ImageView plotImageView;
 
-    // ---------- Smart find tab ----------
+    // Smart find tab
     @FXML private TextField sfGuestsField, sfBudgetField, sfNightsField, sfFlexField, sfGuestIdField;
     @FXML private ComboBox<String> sfStarsCombo, sfTypeCombo;
     @FXML private DatePicker sfStartPicker;
     @FXML private CheckBox sfPowerCheck;
     @FXML private TextArea sfResultArea;
 
-    // ---------- Status bar ----------
+    // Status bar
     @FXML private Label statusLabel;
 
-    /** Runs after FXML loads. Fills the drop downs. */
+    // Runs after FXML loads. Fills the drop downs.
     @FXML
     public void initialize() {
         for (int i = 1; i <= 5; i++) {
@@ -94,9 +104,7 @@ public class MainController {
         refreshAll();
     }
 
-    // =====================================================================
-    //  Campsites tab
-    // =====================================================================
+    // Campsites tab
 
     @FXML
     private void handleAddCampsite(ActionEvent event) {
@@ -121,7 +129,7 @@ public class MainController {
         }
     }
 
-    /** Joins the ticked boxes in a pane into text, e.g. "Pool, Gym". */
+    // Joins the ticked boxes in a pane into text, e.g. "Pool, Gym".
     private String getTickedFacilities(FlowPane pane) {
         String result = "";
         for (Node node : pane.getChildren()) {
@@ -136,7 +144,7 @@ public class MainController {
         return result;
     }
 
-    /** Unticks every box in a pane. */
+    // Unticks every box in a pane.
     private void clearFacilityTicks(FlowPane pane) {
         for (Node node : pane.getChildren()) {
             ((CheckBox) node).setSelected(false);
@@ -162,7 +170,7 @@ public class MainController {
         }
     }
 
-    /** Shows the chosen campsite's areas on the plot form. */
+    // Shows the chosen campsite's areas on the plot form.
     @FXML
     private void handlePlotCampsiteChanged(ActionEvent event) {
         fillAreaCombo(plotAreaCombo, plotCampsiteCombo.getValue());
@@ -205,9 +213,7 @@ public class MainController {
         }
     }
 
-    // =====================================================================
-    //  Guests tab
-    // =====================================================================
+    // Guests tab
 
     @FXML
     private void handleAddGuest(ActionEvent event) {
@@ -240,7 +246,7 @@ public class MainController {
         }
     }
 
-    /** Shows the clicked guest's record. */
+    // Shows the clicked guest's record.
     @FXML
     private void handleGuestListClicked(MouseEvent event) {
         int index = guestListView.getSelectionModel().getSelectedIndex();
@@ -251,10 +257,7 @@ public class MainController {
         }
     }
 
-    // =====================================================================
     //  Bookings tab
-    // =====================================================================
-
     @FXML
     private void handleBookCampsiteChanged(ActionEvent event) {
         fillAreaCombo(bookAreaCombo, bookCampsiteCombo.getValue());
@@ -301,7 +304,7 @@ public class MainController {
         }
     }
 
-    /** Used by the Bookings and Drill Down tabs. */
+    // Used by the Bookings and Drill Down tabs.
     private void cancelBooking(int bookingId) {
         if (manager.cancelBooking(bookingId)) {
             bookingResultArea.setText("Booking #" + bookingId + " has been cancelled.");
@@ -312,9 +315,7 @@ public class MainController {
         }
     }
 
-    // =====================================================================
-    //  Pending bookings tab
-    // =====================================================================
+    // Pending bookings tab
 
     @FXML
     private void handleViewCampsiteBookings(ActionEvent event) {
@@ -330,9 +331,7 @@ public class MainController {
         reportArea.setText(manager.getAllPendingBookingsReport());
     }
 
-    // =====================================================================
-    //  Drill down tab
-    // =====================================================================
+    // Drill down tab
 
     @FXML
     private void handleDrillTabSelected(Event event) {
@@ -344,7 +343,7 @@ public class MainController {
         buildTree();
     }
 
-    /** Builds the tree: campsites > areas > plots > bookings. */
+    // Builds the tree: campsites > areas > plots > bookings.
     private void buildTree() {
         TreeItem<Object> root = new TreeItem<>("All Campsites");
         root.setExpanded(true);
@@ -367,7 +366,7 @@ public class MainController {
         drillTree.setRoot(root);
     }
 
-    /** Shows details of the clicked tree item. */
+    // Shows details of the clicked tree item.
     private void showDetails(TreeItem<Object> item) {
         plotImageView.setImage(null);
         if (item == null) {
@@ -394,7 +393,7 @@ public class MainController {
         }
     }
 
-    /** Loads the plot's photo, if it has one. */
+    // Loads the plot's photo, if it has one.
     private void showPhoto(String url) {
         if (url == null || url.isEmpty()) {
             return;
@@ -437,9 +436,7 @@ public class MainController {
         refreshAll();
     }
 
-    // =====================================================================
-    //  Smart find tab
-    // =====================================================================
+    // Smart find tab
 
     @FXML
     private void handleSmartFind(ActionEvent event) {
@@ -495,9 +492,7 @@ public class MainController {
         }
     }
 
-    // =====================================================================
-    //  File menu
-    // =====================================================================
+    // File menu
 
     @FXML
     private void handleSave(ActionEvent event) {
@@ -541,11 +536,9 @@ public class MainController {
         Platform.exit();
     }
 
-    // =====================================================================
-    //  Helper methods
-    // =====================================================================
+    // Helper methods
 
-    /** Refreshes drop downs, guest list and tree after a change. */
+    // Refreshes drop downs, guest list and tree after a change.
     private void refreshAll() {
         fillCampsiteCombo(areaCampsiteCombo);
         fillCampsiteCombo(plotCampsiteCombo);
@@ -563,7 +556,7 @@ public class MainController {
         detailsArea.clear();
     }
 
-    /** Fills a drop down with campsite names, keeping the current choice. */
+    // Fills a drop down with campsite names, keeping the current choice.
     private void fillCampsiteCombo(ComboBox<String> combo) {
         String current = combo.getValue();
         combo.getItems().clear();
@@ -577,7 +570,7 @@ public class MainController {
         }
     }
 
-    /** Fills a drop down with a campsite's area IDs. */
+    // Fills a drop down with a campsite's area IDs.
     private void fillAreaCombo(ComboBox<String> combo, String campsiteName) {
         String current = combo.getValue();
         combo.getItems().clear();
@@ -594,7 +587,7 @@ public class MainController {
         }
     }
 
-    /** Reads an int from a field. Empty uses the default (-1 = required). */
+    // Reads an int from a field. Empty uses the default (-1 = required).
     private int readInt(TextField field, String name, int defaultValue) {
         String text = field.getText().trim();
         if (text.isEmpty()) {
@@ -614,7 +607,7 @@ public class MainController {
         }
     }
 
-    /** Like readInt, for decimals. */
+    // Like readInt, for decimals.
     private double readDouble(TextField field, String name, double defaultValue) {
         String text = field.getText().trim();
         if (text.isEmpty()) {
@@ -650,7 +643,7 @@ public class MainController {
         alert.showAndWait();
     }
 
-    /** Yes/no dialog. True if OK pressed. */
+    // Yes/no dialog. True if OK pressed.
     private boolean confirm(String message) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message);
         alert.setHeaderText(null);

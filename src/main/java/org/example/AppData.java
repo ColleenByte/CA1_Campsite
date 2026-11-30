@@ -1,6 +1,6 @@
 package org.example;
 
-/** All the system data. This is what gets saved/loaded. */
+// All the system data. This is what gets saved/loaded.
 public class AppData {
 
     private MyLinkedList<Campsite> campsites = new MyLinkedList<>();
@@ -18,7 +18,7 @@ public class AppData {
         return guests;
     }
 
-    /** Returns the next ID and increments the counter. */
+    // Returns the next ID and increments the counter.
     public int takeNextGuestId() {
         return nextGuestId++;
     }

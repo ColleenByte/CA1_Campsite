@@ -1,6 +1,6 @@
 package org.example;
 
-/** A campsite, with its own camping areas. */
+// A campsite, with its own camping areas.
 public class Campsite {
 
     private String name;
@@ -19,7 +19,7 @@ public class Campsite {
         this.campingAreas = new MyLinkedList<>();
     }
 
-    /** Finds an area by ID (ignores case). */
+    // Finds an area by ID (ignores case).
     public CampingArea findArea(String areaId) {
         for (CampingArea area : campingAreas) {
             if (area.getAreaId().equalsIgnoreCase(areaId)) {
@@ -29,7 +29,7 @@ public class Campsite {
         return null;
     }
 
-    /** Adds an area if its ID is unused. Returns true if added. */
+    // Adds an area if its ID is unused. Returns true if added.
     public boolean addArea(CampingArea area) {
         if (findArea(area.getAreaId()) != null) {
             return false;
@@ -38,12 +38,12 @@ public class Campsite {
         return true;
     }
 
-    /** True if the facilities text contains this facility. */
+    // True if the facilities text contains this facility.
     public boolean hasFacility(String facility) {
         return facilities != null && facilities.toLowerCase().contains(facility.toLowerCase().trim());
     }
 
-    // ---------- getters and setters ----------
+    // getters and setters
 
     public String getName() {
         return name;
@@ -89,7 +89,7 @@ public class Campsite {
         return campingAreas;
     }
 
-    /** Details for the drill-down view. */
+    // Details for the drill-down view.
     public String getDetails() {
         return "Campsite: " + name
                 + "\nAddress: " + address
@@ -99,7 +99,7 @@ public class Campsite {
                 + "\nCamping areas: " + campingAreas.size();
     }
 
-    /** Text for the tree view. */
+    // Text for the tree view.
     @Override
     public String toString() {
         return name + " (" + stars + " stars)";

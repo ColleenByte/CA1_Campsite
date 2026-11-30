@@ -5,9 +5,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.*;
 
-/**
- * Tests for my custom linked list.
- */
+// Tests for my custom linked list.
 public class MyLinkedListTest {
 
     private MyLinkedList<String> list;

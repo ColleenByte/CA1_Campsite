@@ -1,6 +1,6 @@
 package org.example;
 
-/** A camping area in a campsite, with its own plots. */
+// A camping area in a campsite, with its own plots.
 public class CampingArea {
 
     private String areaId;       // unique within the campsite
@@ -13,7 +13,7 @@ public class CampingArea {
         this.plots = new MyLinkedList<>();
     }
 
-    /** Finds a plot by ID (ignores case). */
+    // Finds a plot by ID (ignores case).
     public Plot findPlot(String plotId) {
         for (Plot plot : plots) {
             if (plot.getPlotId().equalsIgnoreCase(plotId)) {
@@ -23,7 +23,7 @@ public class CampingArea {
         return null;
     }
 
-    /** Adds a plot if its ID is unused. Returns true if added. */
+    // Adds a plot if its ID is unused. Returns true if added.
     public boolean addPlot(Plot plot) {
         if (findPlot(plot.getPlotId()) != null) {
             return false;

@@ -6,7 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/** Starts the JavaFX app and loads main.fxml. */
+// Starts the JavaFX app and loads main.fxml.
 public class App extends Application {
 
     @Override

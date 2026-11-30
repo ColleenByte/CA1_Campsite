@@ -10,9 +10,7 @@ import java.time.LocalDate;
 
 import static org.junit.Assert.*;
 
-/**
- * Tests for the main features of the system.
- */
+// Tests for the main features of the system.
 public class CampsiteManagerTest {
 
     @Rule
@@ -23,11 +21,9 @@ public class CampsiteManagerTest {
     private LocalDate start;
     private LocalDate end;
 
-    /**
-     * Before each test, set up one campsite with two areas:
-     *   A1: P1 (bungalow, 4 beds, €100/night) and P2 (powered empty pitch, €20/night)
-     *   A2: P3 (bungalow, 4 beds, €120/night)
-     */
+    // Before each test, set up one campsite with two areas:
+    // A1: P1 (bungalow, 4 beds, €100/night) and P2 (powered empty pitch, €20/night)
+    // A2: P3 (bungalow, 4 beds, €120/night)
     @Before
     public void setUp() {
         manager = new CampsiteManager();
@@ -44,13 +40,13 @@ public class CampsiteManagerTest {
         end = start.plusDays(3); // 3 nights
     }
 
-    /** Helper to book a bungalow in area A1. */
+    // Helper to book a bungalow in area A1.
     private Booking bookBungalow(LocalDate s, LocalDate e) {
         return manager.makeBooking(guest.getGuestId(), "Sunny Fields", "A1", s, e,
                 2, Plot.BUNGALOW, false, 0, 0, 1000);
     }
 
-    // ---------- adding ----------
+    // adding
 
     @Test
     public void cannotAddTwoCampsitesWithTheSameName() {
@@ -82,7 +78,7 @@ public class CampsiteManagerTest {
         assertEquals(guest.getGuestId() + 1, second.getGuestId());
     }
 
-    // ---------- booking ----------
+    // booking
 
     @Test
     public void bookingIsAssignedToAMatchingPlot() {
@@ -117,7 +113,7 @@ public class CampsiteManagerTest {
         bookBungalow(end, start);
     }
 
-    // ---------- cancelling ----------
+    // cancelling
 
     @Test
     public void cancelRemovesBookingFromPlotAndGuest() {
@@ -135,7 +131,7 @@ public class CampsiteManagerTest {
         assertFalse(manager.cancelBooking(past.getBookingId()));
     }
 
-    // ---------- removing a plot ----------
+    // removing a plot
 
     @Test
     public void removingAPlotMovesItsBookingToAnotherArea() {
@@ -160,7 +156,7 @@ public class CampsiteManagerTest {
         assertFalse(guest.getBookings().contains(b1));
     }
 
-    // ---------- smart find ----------
+    // smart find
 
     @Test
     public void smartFindPicksTheCheapestSuitablePlot() {
@@ -195,7 +191,7 @@ public class CampsiteManagerTest {
         assertEquals("WiFi", list.get(1));
     }
 
-    // ---------- reports ----------
+    // reports
 
     @Test
     public void pendingReportShowsBookingsAndTotals() {
@@ -217,7 +213,7 @@ public class CampsiteManagerTest {
         assertTrue(record.indexOf("#" + past.getBookingId()) > pastHeading);
     }
 
-    // ---------- reset, save and load ----------
+    // reset, save and load
 
     @Test
     public void resetClearsAllData() {

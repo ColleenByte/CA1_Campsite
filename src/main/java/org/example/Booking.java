@@ -3,7 +3,7 @@ package org.example;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/** A guest's booking for a plot. Stores preferences so it can be moved if the plot is removed. */
+// A guest's booking for a plot. Stores preferences so it can be moved if the plot is removed.
 public class Booking {
 
     private int bookingId;
@@ -39,17 +39,17 @@ public class Booking {
         this.budget = budget;
     }
 
-    /** Number of nights. */
+    // Number of nights.
     public long getNights() {
         return ChronoUnit.DAYS.between(startDate, endDate);
     }
 
-    /** Pending if check-out is today or later. */
+    // Pending if check-out is today or later.
     public boolean isPending() {
         return !endDate.isBefore(LocalDate.now());
     }
 
-    /** Sets the plot for this booking and works out the price. */
+    // Sets the plot for this booking and works out the price.
     public void assignTo(Campsite campsite, CampingArea area, Plot plot) {
         this.campsiteName = campsite.getName();
         this.areaId = area.getAreaId();
@@ -57,7 +57,7 @@ public class Booking {
         this.totalCost = plot.getCostFor(getNights());
     }
 
-    // ---------- getters ----------
+    // getters
 
     public int getBookingId() {
         return bookingId;

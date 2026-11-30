@@ -2,102 +2,315 @@
   <campsites>
     <head>
       <data class="org.example.Campsite">
-        <name>Sunnt Views</name>
-        <address>ADda</address>
+        <name>Gravity Falls</name>
+        <address>aksdkaksd</address>
         <stars>3</stars>
-        <contact>ASsaSA</contact>
-        <facilities>Pool, Gym,</facilities>
+        <contact>123456789</contact>
+        <facilities>Pool, Gym, WiFi, Shop, Laundry, Spa, Restaurant, Playground</facilities>
         <campingAreas>
-          <head>
-            <data class="org.example.CampingArea">
-              <areaId>lAKE vIEW 1</areaId>
-              <description></description>
-              <plots>
-                <head>
-                  <data class="org.example.Plot">
-                    <plotId>123010230132</plotId>
-                    <type>Apartment</type>
-                    <powered>true</powered>
-                    <bedrooms>1</bedrooms>
-                    <beds>2</beds>
-                    <size>4.0</size>
-                    <facilities>AASAOS</facilities>
-                    <costPerNight>444.0</costPerNight>
-                    <photoUrl></photoUrl>
-                    <bookings>
-                      <head>
-                        <data class="org.example.Booking">
-                          <bookingId>2</bookingId>
-                          <guestId>1</guestId>
-                          <campsiteName>Sunnt Views</campsiteName>
-                          <areaId>lAKE vIEW 1</areaId>
-                          <plotId>123010230132</plotId>
-                          <startDate>2026-11-03</startDate>
-                          <endDate>2026-11-04</endDate>
-                          <numGuests>2</numGuests>
-                          <preferredType>Any</preferredType>
-                          <needsPower>false</needsPower>
-                          <minSize>0.0</minSize>
-                          <minBedrooms>0</minBedrooms>
-                          <budget>500.0</budget>
-                          <totalCost>444.0</totalCost>
-                        </data>
-                        <next>
+          <size>0</size>
+        </campingAreas>
+      </data>
+      <next>
+        <data class="org.example.Campsite">
+          <name>AhASHAHS</name>
+          <address>ASDASDA</address>
+          <stars>1</stars>
+          <contact>123456777</contact>
+          <facilities>Gym, WiFi, Laundry, Spa, Restaurant, Playground</facilities>
+          <campingAreas>
+            <head>
+              <data class="org.example.CampingArea">
+                <areaId>123456</areaId>
+                <description>Description</description>
+                <plots>
+                  <head>
+                    <data class="org.example.Plot">
+                      <plotId>123</plotId>
+                      <type>Apartment</type>
+                      <powered>true</powered>
+                      <bedrooms>3</bedrooms>
+                      <beds>3</beds>
+                      <size>3.0</size>
+                      <facilities>Air Conditioning, TV, WiFi, Kitchen, Hot Tub, Water Tap</facilities>
+                      <costPerNight>400.0</costPerNight>
+                      <photoUrl></photoUrl>
+                      <bookings>
+                        <head>
                           <data class="org.example.Booking">
-                            <bookingId>1</bookingId>
+                            <bookingId>5</bookingId>
                             <guestId>1</guestId>
-                            <campsiteName>Sunnt Views</campsiteName>
-                            <areaId>lAKE vIEW 1</areaId>
-                            <plotId>123010230132</plotId>
-                            <startDate>2026-11-05</startDate>
-                            <endDate>2026-11-07</endDate>
+                            <campsiteName>AhASHAHS</campsiteName>
+                            <areaId>123456</areaId>
+                            <plotId>123</plotId>
+                            <startDate>2026-11-09</startDate>
+                            <endDate>2026-11-12</endDate>
                             <numGuests>2</numGuests>
                             <preferredType>Apartment</preferredType>
                             <needsPower>true</needsPower>
-                            <minSize>2.0</minSize>
-                            <minBedrooms>1</minBedrooms>
-                            <budget>1000.0</budget>
-                            <totalCost>888.0</totalCost>
+                            <minSize>0.0</minSize>
+                            <minBedrooms>0</minBedrooms>
+                            <budget>400000.0</budget>
+                            <totalCost>1200.0</totalCost>
+                          </data>
+                        </head>
+                        <size>1</size>
+                      </bookings>
+                    </data>
+                  </head>
+                  <size>1</size>
+                </plots>
+              </data>
+            </head>
+            <size>1</size>
+          </campingAreas>
+        </data>
+        <next>
+          <data class="org.example.Campsite">
+            <name>Lakeside Park</name>
+            <address>1 Shore Road, Killarney</address>
+            <stars>4</stars>
+            <contact>064 123 4567</contact>
+            <facilities>Pool, Shop, WiFi, Laundry</facilities>
+            <campingAreas>
+              <head>
+                <data class="org.example.CampingArea">
+                  <areaId>Lake View Area 1</areaId>
+                  <description>Right beside the lake</description>
+                  <plots>
+                    <head>
+                      <data class="org.example.Plot">
+                        <plotId>LV2</plotId>
+                        <type>Empty Pitch</type>
+                        <powered>true</powered>
+                        <bedrooms>0</bedrooms>
+                        <beds>0</beds>
+                        <size>80.0</size>
+                        <facilities>Water Tap</facilities>
+                        <costPerNight>25.0</costPerNight>
+                        <photoUrl></photoUrl>
+                        <bookings>
+                          <size>0</size>
+                        </bookings>
+                      </data>
+                    </head>
+                    <size>1</size>
+                  </plots>
+                </data>
+                <next>
+                  <data class="org.example.CampingArea">
+                    <areaId>Woodland Area</areaId>
+                    <description>Quiet area in the trees</description>
+                    <plots>
+                      <head>
+                        <data class="org.example.Plot">
+                          <plotId>WA1</plotId>
+                          <type>Static Mobile Home</type>
+                          <powered>true</powered>
+                          <bedrooms>3</bedrooms>
+                          <beds>6</beds>
+                          <size>45.0</size>
+                          <facilities>Heating</facilities>
+                          <costPerNight>90.0</costPerNight>
+                          <photoUrl></photoUrl>
+                          <bookings>
+                            <head>
+                              <data class="org.example.Booking">
+                                <bookingId>2</bookingId>
+                                <guestId>3</guestId>
+                                <campsiteName>Lakeside Park</campsiteName>
+                                <areaId>Woodland Area</areaId>
+                                <plotId>WA1</plotId>
+                                <startDate>2026-12-20</startDate>
+                                <endDate>2026-12-23</endDate>
+                                <numGuests>2</numGuests>
+                                <preferredType>Any</preferredType>
+                                <needsPower>false</needsPower>
+                                <minSize>0.0</minSize>
+                                <minBedrooms>0</minBedrooms>
+                                <budget>500.0</budget>
+                                <totalCost>270.0</totalCost>
+                              </data>
+                            </head>
+                            <size>1</size>
+                          </bookings>
+                        </data>
+                        <next>
+                          <data class="org.example.Plot">
+                            <plotId>WA2</plotId>
+                            <type>Empty Pitch</type>
+                            <powered>false</powered>
+                            <bedrooms>0</bedrooms>
+                            <beds>0</beds>
+                            <size>100.0</size>
+                            <facilities></facilities>
+                            <costPerNight>15.0</costPerNight>
+                            <photoUrl></photoUrl>
+                            <bookings>
+                              <size>0</size>
+                            </bookings>
                           </data>
                         </next>
                       </head>
                       <size>2</size>
-                    </bookings>
+                    </plots>
+                  </data>
+                </next>
+              </head>
+              <size>2</size>
+            </campingAreas>
+          </data>
+          <next>
+            <data class="org.example.Campsite">
+              <name>Pleasant View</name>
+              <address>12 Hill Road, Wexford</address>
+              <stars>5</stars>
+              <contact>053 987 6543</contact>
+              <facilities>Gym, Spa, Restaurant, WiFi</facilities>
+              <campingAreas>
+                <head>
+                  <data class="org.example.CampingArea">
+                    <areaId>Family Area</areaId>
+                    <description>Close to the playground</description>
+                    <plots>
+                      <head>
+                        <data class="org.example.Plot">
+                          <plotId>PV1</plotId>
+                          <type>Apartment</type>
+                          <powered>true</powered>
+                          <bedrooms>2</bedrooms>
+                          <beds>5</beds>
+                          <size>70.0</size>
+                          <facilities>Air Conditioning, WiFi</facilities>
+                          <costPerNight>130.0</costPerNight>
+                          <photoUrl></photoUrl>
+                          <bookings>
+                            <head>
+                              <data class="org.example.Booking">
+                                <bookingId>4</bookingId>
+                                <guestId>2</guestId>
+                                <campsiteName>Pleasant View</campsiteName>
+                                <areaId>Family Area</areaId>
+                                <plotId>PV1</plotId>
+                                <startDate>2026-10-31</startDate>
+                                <endDate>2026-11-05</endDate>
+                                <numGuests>4</numGuests>
+                                <preferredType>Apartment</preferredType>
+                                <needsPower>true</needsPower>
+                                <minSize>0.0</minSize>
+                                <minBedrooms>2</minBedrooms>
+                                <budget>1000.0</budget>
+                                <totalCost>650.0</totalCost>
+                              </data>
+                            </head>
+                            <size>1</size>
+                          </bookings>
+                        </data>
+                        <next>
+                          <data class="org.example.Plot">
+                            <plotId>PV2</plotId>
+                            <type>Empty Pitch</type>
+                            <powered>true</powered>
+                            <bedrooms>0</bedrooms>
+                            <beds>0</beds>
+                            <size>90.0</size>
+                            <facilities></facilities>
+                            <costPerNight>30.0</costPerNight>
+                            <photoUrl></photoUrl>
+                            <bookings>
+                              <head>
+                                <data class="org.example.Booking">
+                                  <bookingId>3</bookingId>
+                                  <guestId>3</guestId>
+                                  <campsiteName>Pleasant View</campsiteName>
+                                  <areaId>Family Area</areaId>
+                                  <plotId>PV2</plotId>
+                                  <startDate>2026-12-05</startDate>
+                                  <endDate>2026-12-07</endDate>
+                                  <numGuests>2</numGuests>
+                                  <preferredType>Empty Pitch</preferredType>
+                                  <needsPower>true</needsPower>
+                                  <minSize>0.0</minSize>
+                                  <minBedrooms>0</minBedrooms>
+                                  <budget>200.0</budget>
+                                  <totalCost>60.0</totalCost>
+                                </data>
+                              </head>
+                              <size>1</size>
+                            </bookings>
+                          </data>
+                        </next>
+                      </head>
+                      <size>2</size>
+                    </plots>
                   </data>
                 </head>
                 <size>1</size>
-              </plots>
+              </campingAreas>
             </data>
-          </head>
-          <size>1</size>
-        </campingAreas>
-      </data>
+          </next>
+        </next>
+      </next>
     </head>
-    <size>1</size>
+    <size>4</size>
   </campsites>
   <guests>
     <head>
       <data class="org.example.Guest">
         <guestId>1</guestId>
-        <name>Jerry Collins</name>
-        <dateOfBirth>2026-11-04</dateOfBirth>
-        <address>X35nd</address>
-        <phone>08739785646</phone>
-        <email>k0026785@kingler.com</email>
+        <name>Stanley Pines</name>
+        <dateOfBirth>2022-11-10</dateOfBirth>
+        <address>jajsjsjs</address>
+        <phone>123456789</phone>
+        <email>tok@gmail.com</email>
         <notes></notes>
         <bookings>
           <head>
-            <data class="org.example.Booking" reference="../../../../../../campsites/head/data/campingAreas/head/data/plots/head/data/bookings/head/next/data"/>
-            <next>
-              <data class="org.example.Booking" reference="../../../../../../../campsites/head/data/campingAreas/head/data/plots/head/data/bookings/head/data"/>
-            </next>
+            <data class="org.example.Booking" reference="../../../../../../campsites/head/next/data/campingAreas/head/data/plots/head/data/bookings/head/data"/>
           </head>
-          <size>2</size>
+          <size>1</size>
         </bookings>
       </data>
+      <next>
+        <data class="org.example.Guest">
+          <guestId>2</guestId>
+          <name>Mary Murphy</name>
+          <dateOfBirth>1990-05-14</dateOfBirth>
+          <address>5 Main St, Cork</address>
+          <phone>087 111 2222</phone>
+          <email>mary@example.com</email>
+          <notes></notes>
+          <bookings>
+            <head>
+              <data class="org.example.Booking" reference="../../../../../../../campsites/head/next/next/next/data/campingAreas/head/data/plots/head/data/bookings/head/data"/>
+            </head>
+            <size>1</size>
+          </bookings>
+        </data>
+        <next>
+          <data class="org.example.Guest">
+            <guestId>3</guestId>
+            <name>John Byrne</name>
+            <dateOfBirth>1985-11-02</dateOfBirth>
+            <address>8 Park Ave, Dublin</address>
+            <phone>086 333 4444</phone>
+            <email>john@example.com</email>
+            <notes>Travelling with a dog</notes>
+            <bookings>
+              <head>
+                <data class="org.example.Booking" reference="../../../../../../../../campsites/head/next/next/data/campingAreas/head/next/data/plots/head/data/bookings/head/data"/>
+                <next>
+                  <data class="org.example.Booking" reference="../../../../../../../../../campsites/head/next/next/next/data/campingAreas/head/data/plots/head/next/data/bookings/head/data"/>
+                </next>
+              </head>
+              <size>2</size>
+            </bookings>
+          </data>
+        </next>
+      </next>
     </head>
-    <size>1</size>
+    <size>3</size>
   </guests>
-  <nextGuestId>2</nextGuestId>
-  <nextBookingId>3</nextBookingId>
+  <nextGuestId>4</nextGuestId>
+  <nextBookingId>6</nextBookingId>
 </org.example.AppData>
